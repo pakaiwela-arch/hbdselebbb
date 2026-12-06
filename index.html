@@ -139,12 +139,39 @@
     <section class="card">
       <div class="card-content">
         <p>🎁 Gift For You 🎁</p>
-        <video controls autoplay muted loop class="responsive-video">
+        <video id="giftVideo" controls autoplay muted loop playsinline class="responsive-video">
           <source src="KucengBoxing.mp4" type="video/mp4">
         </video>
       </div>
     </section>
   </div>
 
+  <script>
+    const card3 = document.getElementById("card3");
+    const video = document.getElementById("giftVideo");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.muted = false;
+            video.play().catch(() => {
+              // Jika browser masih memblokir suara otomatis, fallback ke mute agar video tetap jalan
+              video.muted = true;
+              video.play();
+            });
+          } else {
+            video.pause();
+            video.muted = true;
+          }
+        });
+      },
+      {
+        threshold: 0.6 // Aktif saat minimal 60% bagian Card 3 terlihat di layar
+      }
+    );
+
+    observer.observe(card3);
+  </script>
+
 </body>
-</html>
