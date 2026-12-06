@@ -12,15 +12,19 @@
     }
 
     /* MENJADIKAN HALAMAN BISA DIGESER HALAMAN PER HALAMAN */
-   html, body {
-      min-height: 100%;
-      scroll-snap-type: y mandatory;
+   html {
+      scroll-snap-type: y proximity;
       scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
       background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
       background-attachment: fixed;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #fff;
       text-align: center;
+      -webkit-overflow-scrolling: touch;
     }
     .container {
       width: 100%;
@@ -29,19 +33,21 @@
 
     /* DESAIN SETIAP KARTU AGAR SATU HALAMAN PENUH */
     .card {
-      height: 100vh; /* Setinggi layar HP/Monitor */
+      min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
-      scroll-snap-align: center; /* Kunci tepat di tengah saat digeser */
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 30px 20px;
     }
-
+    
     /* KOTAK KACA UNTUK KONTEN */
     .card-content {
-      background: rgba(248, 187, 208, 0.75); /* WARNA BARU: merah muda pastel */
+      background: rgba(248, 187, 208, 0.75);
       padding: 25px;
       border-radius: 20px;
       backdrop-filter: blur(10px);
@@ -52,8 +58,9 @@
       flex-direction: column;
       align-items: center;
       gap: 15px;
+      transition: transform 0.25s ease-out;
     }
-
+    
     h1 {
       font-size: 1.8rem;
     }
